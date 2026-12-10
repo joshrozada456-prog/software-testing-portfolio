@@ -121,3 +121,52 @@ Neither link works when clicked.
 **Priority:** [Insert Jira priority]
 
 **Status:** Requires clarification
+
+## Bug Report 4 – Password Reset Fails Due to Reset Token Validation Error
+
+**Bug ID:** BUG-004
+
+**Title:** Password reset submission fails with resetToken validation error.
+
+**Description / Impact:**
+
+Users may be unable to complete the password-reset process because the application displays a resetToken validation error after submitting a new password.
+
+This prevents users from successfully recovering access to their accounts.
+
+**Steps to Reproduce:**
+
+1. Navigate to the website's login page.
+2. Select the Forgot Password option.
+3. Enter a registered email address.
+4. Open the password-reset email.
+5. Click the password-reset link.
+6. Enter a new password.
+7. Click Submit.
+8. Observe the error message.
+
+**Expected Result:**
+
+The application should validate the reset token, accept the new password and successfully complete the password-reset process.
+
+**Actual Result:**
+
+The application displays the following validation error:
+
+`resetToken must be shorter than or equal to 200 characters; resetToken must be longer than or equal to 32 characters; resetToken must be a string`
+
+The password-reset process does not complete successfully.
+
+**Environment:**
+
+- Platform: Website
+- Browser: GoOnTrip Stage
+- Affected functionality: Password reset
+
+**Severity:** 1
+
+**Priority:** 1
+
+**Additional Information:**
+
+A similar issue has already been documented by another student in Jira. This finding was also encountered during independent testing. Root cause requires investigation.
